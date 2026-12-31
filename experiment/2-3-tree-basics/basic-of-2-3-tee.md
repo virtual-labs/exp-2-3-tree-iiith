@@ -4,7 +4,7 @@
 
 ### Definition
 
-2–3 tree is a perfectly balanced binary search tree. It is called a 2-3 tree because each internal node has either 2 or 3 children. In 2-3 tree, every path from root to leaf has the same length and the data structure guarantees worst case O(log n) time complexity for search and insert operations.
+A 2-3 tree is a perfectly balanced search tree. It is not a binary tree: each internal node has either 2 or 3 children, which is where the name comes from. In a 2-3 tree, every path from the root to a leaf has the same length, so the data structure guarantees O(log n) time in the worst case for search, insertion and deletion. Each key is stored only once.
 
 ### 2-3 Nodes
 
@@ -12,7 +12,7 @@ There are three types of nodes in a 2-3 tree
 
    - **2 Node:** An internal node is a 2-node if it has one data element and two children.
    - **3 Node:** An internal node is a 3-node if it has two data elements and three children.
-   - **Leaf Node:** A leaf node contains only data elements and has no children.
+   - **Leaf Node:** A leaf node has no children. It holds one or two data elements.
 
 ### Pictorial Representation of 2-3 tree nodes 
 <img src="images/2-3Nodes.jpg"/>
@@ -24,8 +24,8 @@ There are three types of nodes in a 2-3 tree
   -  Every internal node is a 2-node or a 3-node.
   -  All leaves are at the same level.
    - All data is kept in sorted order. This means that:
-      - In case of a 2 Node, data items in left subtree are smaller than root and data items in right subtree are greater than root.
-      - In case of a 3 Node, data items in left subtree are smaller than root, data items in middle subtree are greater than root and data items in the right subtree are greater than the root and middle subtree.
+      - In a 2-node with data element k, data items in the left subtree are smaller than k and data items in the right subtree are greater than k.
+      - In a 3-node with data elements a < b, data items in the left subtree are smaller than a, data items in the middle subtree lie between a and b, and data items in the right subtree are greater than b.
 
 ### 2-3 Tree vs BST
 

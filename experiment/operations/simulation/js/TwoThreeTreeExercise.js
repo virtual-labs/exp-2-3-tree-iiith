@@ -44,7 +44,7 @@ TwoThreeTree.superclass = Algorithm.prototype;
 TwoThreeTree.prototype.init = function (am, w, h) {
   TwoThreeTree.superclass.init.call(this, am, w, h);
   this.nextIndex = 0;
-  this.starting_x = w / 1.5;
+  this.starting_x = w / 2;
   this.addControls();
   this.max_keys = 2;
   this.min_keys = 1;
@@ -112,9 +112,33 @@ var reasons = [
   "23 lies in between the elements of root node, so, insert middle",
   "5 is less than all elements in the root, so, insert left",
 ];
+// Finish a running animation at once. Starting a new animation (or resetting)
+// while one is running makes the animation library drop its remaining
+// commands, so nodes created by those commands are never drawn and every
+// later step fails with "getting x position of an object that does not exit".
+function finishAnimation()
+{
+  if (animationManager.currentlyAnimating)
+  {
+    animationManager.skipForward();
+  }
+}
 var ptr = 1;
 
 var stepschosen = [];
+// Returns false (and explains why) when no step can be chosen yet or any more.
+function exerciseCanChoose(alg) {
+  if (alg.treeRoot == null) {
+    document.getElementById("nextelement").innerHTML = "Click Generate Root first.";
+    return false;
+  }
+  if (stepschosen.length >= steps.length) {
+    document.getElementById("nextelement").innerHTML =
+      "A step has been chosen for every value. Click Submit to check your answers.";
+    return false;
+  }
+  return true;
+}
 TwoThreeTree.prototype.reset = function (event) {
   this.nextIndex = 1;
   this.treeRoot = null;
@@ -128,6 +152,7 @@ TwoThreeTree.prototype.reset = function (event) {
 TwoThreeTree.prototype.generateCallback = function (event) {
   var insertedValue = parseInt(insertedvaluelist[0], 10);
   if (insertedValue != "") {
+    finishAnimation();
     this.implementAction(this.insertElement.bind(this), insertedValue);
     document.getElementById("nextelement").innerHTML = insertedvaluelist[1];
     addObservation("Generated root: " + insertedValue);
@@ -138,11 +163,16 @@ TwoThreeTree.prototype.generateCallback = function (event) {
   this.insertButton.style.border = "gray";
 };
 TwoThreeTree.prototype.submitCallback2 = function (event) {
+  finishAnimation();
   this.nextIndex = 1;
   this.treeRoot = null;
   ptr = 1;
   stepschosen = [];
   document.getElementById("nextelement").innerHTML = "";
+  clearObservationHistory();
+  this.showStepsButton.disabled = true;
+  this.showStepsButton.style.backgroundColor = "gray";
+  this.showStepsButton.style.border = "gray";
   for (k = 0; k < insertedvaluelist.length; k++) {
     animationManager.skipBack();
   }
@@ -151,6 +181,11 @@ TwoThreeTree.prototype.submitCallback2 = function (event) {
   this.insertButton.style.border = "#3297CF";
 };
 TwoThreeTree.prototype.submitCallback = function (event) {
+  if (this.treeRoot == null || stepschosen.length < steps.length) {
+    document.getElementById("nextelement").innerHTML =
+      "Choose a step for every value before clicking Submit.";
+    return;
+  }
   i = 0;
   wrong = false;
   wrongsteps = [];
@@ -166,12 +201,13 @@ TwoThreeTree.prototype.submitCallback = function (event) {
     document.getElementById("nextelement").innerHTML =
       "Correct. All steps chosen are correct.";
   } else {
+    // stepschosen[i] is the step for insertedvaluelist[i + 1] (index 0 is the root).
     string1 =
-      "Wrong Answer\n. You went wrong at step " +
-      wrongsteps[0] +
-      " while inserting " +
-      insertedvaluelist[wrongsteps[0]] +
-      "\n Click on <b>Show Steps</b> for a step by step solution.";
+      "Wrong answer. You went wrong at step " +
+      (wrongsteps[0] + 1) +
+      ", while inserting " +
+      insertedvaluelist[wrongsteps[0] + 1] +
+      ". Click <b>Show Steps</b> for a step-by-step solution.";
 
     document.getElementById("nextelement").innerHTML = string1;
   }
@@ -188,6 +224,7 @@ TwoThreeTree.prototype.showStepsCallBack = function (event) {
   if (ptr < insertedvaluelist.length) {
     var insertedValue = parseInt(insertedvaluelist[ptr], 10);
     if (insertedValue != "") {
+      finishAnimation();
       this.implementAction(this.insertElement.bind(this), insertedValue);
       if (ptr + 1 < insertedvaluelist.length)
         document.getElementById("nextelement").innerHTML =
@@ -201,6 +238,7 @@ TwoThreeTree.prototype.showStepsCallBack = function (event) {
   ptr = ptr + 1;
 };
 TwoThreeTree.prototype.insertsameCallback = function (event) {
+  if (!exerciseCanChoose(this)) return;
   document.getElementById("nextelement").innerHTML = "Step chosen: Insert";
   stepschosen.push("Insert");
   addObservation("Step chosen: Insert");
@@ -208,6 +246,7 @@ TwoThreeTree.prototype.insertsameCallback = function (event) {
   ptr += 1;
 };
 TwoThreeTree.prototype.insertLeftCallback = function (event) {
+  if (!exerciseCanChoose(this)) return;
   document.getElementById("nextelement").innerHTML = "Step chosen: Insert Left";
   stepschosen.push("Insert Left");
   addObservation("Step chosen: Insert Left");
@@ -215,6 +254,7 @@ TwoThreeTree.prototype.insertLeftCallback = function (event) {
   ptr += 1;
 };
 TwoThreeTree.prototype.insertRightCallback = function (event) {
+  if (!exerciseCanChoose(this)) return;
   document.getElementById("nextelement").innerHTML =
     "Step chosen: Insert Right";
   stepschosen.push("Insert Right");
@@ -223,6 +263,7 @@ TwoThreeTree.prototype.insertRightCallback = function (event) {
   ptr += 1;
 };
 TwoThreeTree.prototype.rightandsplitCallback = function (event) {
+  if (!exerciseCanChoose(this)) return;
   document.getElementById("nextelement").innerHTML =
     "Step chosen: Insert Right and split";
   stepschosen.push("Insert Right and split");
@@ -231,6 +272,7 @@ TwoThreeTree.prototype.rightandsplitCallback = function (event) {
   ptr += 1;
 };
 TwoThreeTree.prototype.insertMiddleCallback = function (event) {
+  if (!exerciseCanChoose(this)) return;
   document.getElementById("nextelement").innerHTML =
     "Step chosen: Insert Middle";
   stepschosen.push("Insert Middle");
@@ -272,6 +314,7 @@ TwoThreeTree.prototype.insertCallback = function (event) {
   if (ptr < insertedvaluelist.length) {
     var insertedValue = parseInt(insertedvaluelist[ptr], 10);
     if (insertedValue != "") {
+      finishAnimation();
       this.implementAction(this.insertElement.bind(this), insertedValue);
       addObservation("Inserted: " + insertedValue);
       if (ptr + 1 < insertedvaluelist.length)

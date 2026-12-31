@@ -26,7 +26,7 @@ TwoThreeTree.prototype.init = function(am, w, h)
 	TwoThreeTree.superclass.init.call(this, am, w, h);
 	this.nextIndex = 0;
 
-	this.starting_x = w / 1.5;
+	this.starting_x = w / 2;
 
 	this.addControls();	
 	this.max_keys = 2;
@@ -72,24 +72,66 @@ TwoThreeTree.prototype.addControls =  function()
 	this.resetButton = document.getElementById("control-prac-reset");
 	this.resetButton.onclick=this.resetCallback.bind(this);
 }
+// Finish a running animation at once. Starting a new animation (or resetting)
+// while one is running makes the animation library drop its remaining
+// commands, so nodes created by those commands are never drawn and every
+// later step fails with "getting x position of an object that does not exit".
+function finishAnimation()
+{
+	if (animationManager.currentlyAnimating)
+	{
+		animationManager.skipForward();
+	}
+}
 var ptr=0
 var insertedvaluelist=[10,18,30,19,24,20,8];
 var steps=["Insert","Insert Right and split","Insert Right","Insert Right and split","Insert Middle","Insert Left"]
+// Button labels for the step names above, used in feedback messages.
+var stepLabels={"Insert":"Insert in Place","Insert Left":"Insert Left","Insert Middle":"Insert Middle","Insert Right":"Insert Right","Insert Right and split":"Insert and Split"};
+// Returns false (and explains why) when no step can be chosen yet or any more.
+function practiceCanChoose()
+{
+	if(ptr==0)
+	{
+		document.getElementById("nextcomment").innerHTML="Click Generate Root first.";
+		return false;
+	}
+	if(ptr>=insertedvaluelist.length)
+	{
+		document.getElementById("nextcomment").innerHTML="All values have been inserted. Click Reset to start again.";
+		return false;
+	}
+	return true;
+}
+function wrongStep()
+{
+	document.getElementById("nextcomment").innerHTML="Incorrect. The correct operation is "+stepLabels[steps[ptr-1]]+".";
+}
 TwoThreeTree.prototype.insertsameCallback=function(event)
 {
+	if(!practiceCanChoose()) return;
 	if(steps[ptr-1]=="Insert")
 	{
 	document.getElementById("nextcomment").innerHTML="Correct. We can have a maximum of two elements in a node."
 	this.insertCallback(this);
 
 	}else{
-		document.getElementById("nextcomment").innerHTML="Incorrect. The correct operation is "+steps[ptr-1];
+		wrongStep();
 	}
 }
+// Called by the animation library's undo (Skip Back) before it replays the
+// remaining actions. Without it, Reset replayed every insert on top of the
+// existing tree and produced a tree full of repeated keys.
+TwoThreeTree.prototype.reset = function()
+{
+	this.nextIndex = 3;
+	this.treeRoot = null;
+}
 TwoThreeTree.prototype.resetCallback=function(event){
+	finishAnimation();
 	this.nextIndex = 1;
 	this.treeRoot = null;
-	ptr=1;
+	ptr=0; // was 1, which made the next Generate Root use the second value as the root
 	stepschosen=[];
 	document.getElementById("nextcomment").innerHTML="";
 	document.getElementById("nextelement").innerHTML="";
@@ -103,46 +145,50 @@ TwoThreeTree.prototype.resetCallback=function(event){
 }
 TwoThreeTree.prototype.insertLeftCallback=function(event)
 {
+	if(!practiceCanChoose()) return;
 	if(steps[ptr-1]=="Insert Left")
 	{
 	document.getElementById("nextcomment").innerHTML="Correct. Since, the current element is less than the first element of root, we insert towards left."
 	this.insertCallback(this);
 
 	}else{
-		document.getElementById("nextcomment").innerHTML="Incorrect. The correct operation is "+steps[ptr-1];
+		wrongStep();
 	}
 }
 TwoThreeTree.prototype.insertRightCallback=function(event)
 {
+	if(!practiceCanChoose()) return;
 	if(steps[ptr-1]=="Insert Right")
 	{
 	document.getElementById("nextcomment").innerHTML="Correct. Since, the current element is greater than all elements of root, we insert towards right."
 	this.insertCallback(this);
 
 	}else{
-		document.getElementById("nextcomment").innerHTML="Incorrect. The correct operation is "+steps[ptr-1];
+		wrongStep();
 	}
 }
 TwoThreeTree.prototype.insertMiddleCallback=function(event)
 {
+	if(!practiceCanChoose()) return;
 	if(steps[ptr-1]=="Insert Middle")
 	{
-	document.getElementById("nextcomment").innerHTML="Correct. Current elemet lies in between first and last element of root. So, we insert in middle."
+	document.getElementById("nextcomment").innerHTML="Correct. Current element lies in between first and last element of root. So, we insert in middle."
 	this.insertCallback(this);
 
 	}else{
-		document.getElementById("nextcomment").innerHTML="Incorrect. The correct operation is "+steps[ptr-1];
+		wrongStep();
 	}
 }
 TwoThreeTree.prototype.rightandsplitCallback=function(event)
 {	
+	if(!practiceCanChoose()) return;
 	if(steps[ptr-1]=="Insert Right and split")
 	{
 	document.getElementById("nextcomment").innerHTML="Correct. Current element is greater than all elements in the root so we insert towards right. The insertion causes overflow so we split."
 	this.insertCallback(this);
 
 	}else{
-		document.getElementById("nextcomment").innerHTML="Incorrect. The correct operation is "+steps[ptr-1];
+		wrongStep();
 	}
 }
 TwoThreeTree.prototype.enableUI = function(event)
@@ -206,6 +252,7 @@ TwoThreeTree.prototype.insertCallback = function(event)
 		
 			if (insertedValue != "")
 			{
+					finishAnimation();
 					this.implementAction(this.insertElement.bind(this), insertedValue);
 					if(ptr+1<insertedvaluelist.length)
 						document.getElementById("nextelement").innerHTML=insertedvaluelist[ptr+1]
