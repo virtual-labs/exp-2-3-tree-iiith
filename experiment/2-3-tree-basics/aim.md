@@ -4,7 +4,7 @@
 
 ### Introduction to 2-3 Tree
 
-Welcome to this module on tree 2-3 trees! Take a look at what you will go through in the module.
+Welcome to this module on 2-3 trees! Take a look at what you will go through in the module.
 
   -  What is a 2-3 tree?
   -  Different types of nodes in a 2-3 tree.

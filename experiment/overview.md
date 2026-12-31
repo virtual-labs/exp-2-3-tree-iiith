@@ -1,7 +1,6 @@
 ### Overview of the Experiment
 
 The experiment features a series of modules with video lectures, hands-on practice exercises and quizzes for self analysis.
-Learning Objectives of the Experiment
 
 ### Prerequisites of the Experiment
 

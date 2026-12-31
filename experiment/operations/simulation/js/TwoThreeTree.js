@@ -33,7 +33,7 @@ TwoThreeTree.prototype.init = function(am, w, h)
 	TwoThreeTree.superclass.init.call(this, am, w, h);
 	this.nextIndex = 0;
 
-	this.starting_x = w / 3;
+	this.starting_x = w / 2;
 
 	this.preemptiveSplit = false
 	this.addControls();
@@ -129,11 +129,9 @@ TwoThreeTree.prototype.insertCallback = function(event)
 
 	insertedValue = parseInt(this.insertField.value,10);
 	if(!isNaN(insertedValue)){
-
-		if (insertedValue != ""){
-			this.insertField.value = "";
-			this.implementAction(this.insertElement.bind(this),insertedValue);
-		}
+		// (0 is a valid key; the old check `insertedValue != ""` ignored it.)
+		this.insertField.value = "";
+		this.implementAction(this.insertElement.bind(this),insertedValue);
 	}else{
 		this.implementAction(this.valueErrorMessage.bind(this),"")
 	}
@@ -141,12 +139,15 @@ TwoThreeTree.prototype.insertCallback = function(event)
 }
 TwoThreeTree.prototype.deleteCallback = function(event)
 {
-	var deletedValue = this.deleteField.value;
-	if (deletedValue != "")
+	var deletedValue = parseInt(this.deleteField.value,10);
+	if (!isNaN(deletedValue))
 	{
-		deletedValue = parseInt(this.deleteField.value,10);
 		this.deleteField.value = "";
 		this.implementAction(this.deleteElement.bind(this),deletedValue);		
+	}
+	else
+	{
+		this.implementAction(this.valueErrorMessage.bind(this),"");
 	}
 }
 TwoThreeTree.prototype.clearCallback = function(event)
@@ -160,6 +161,11 @@ TwoThreeTree.prototype.printCallback = function(event)
 TwoThreeTree.prototype.printTree = function(unused)
 {
 	this.commands = new Array();
+	if (this.treeRoot == null)
+	{
+		this.cmd("SetText", this.messageID, "The tree is empty.");
+		return this.commands;
+	}
 	this.cmd("SetText", this.messageID, "Printing tree");
 	var firstLabel = this.nextIndex;
 	
@@ -260,8 +266,12 @@ TwoThreeTree.prototype.deleteTree = function(tree)
 
 TwoThreeTree.prototype.findCallback = function(event)
 {
-	var findValue;
-	findValue = this.normalizeNumber(this.findField.value, 4);
+	var findValue = parseInt(this.findField.value,10);
+	if (isNaN(findValue))
+	{
+		this.implementAction(this.valueErrorMessage.bind(this),"");
+		return;
+	}
 	this.findField.value = "";
 	this.implementAction(this.findElement.bind(this),findValue);						
 }
@@ -271,7 +281,7 @@ TwoThreeTree.prototype.findElement = function(findValue)
 	
 	this.cmd("SetText", this.messageID, "Finding " + findValue);
 	this.findInTree(this.treeRoot, findValue);
-	this.cmd("SetText", this.messageID, "");
+	// The result ("found" / "not in the tree") stays on screen until the next operation.
 	return this.commands;
 }
 TwoThreeTree.prototype.findInTree = function(tree, val)
@@ -338,6 +348,7 @@ TwoThreeTree.prototype.insertElement = function(insertedValue)
 	
 	this.cmd("SetText", this.messageID, "Inserting " + insertedValue);
 	this.cmd("Step");
+	this.duplicateFound = false;
 	
 	if (this.treeRoot == null)
 	{
@@ -364,7 +375,11 @@ TwoThreeTree.prototype.insertElement = function(insertedValue)
 		}
 	}
 	
-	this.cmd("SetText", this.messageID, "");
+	// Keep the "already in the tree" message visible after the animation.
+	if (!this.duplicateFound)
+	{
+		this.cmd("SetText", this.messageID, "");
+	}
 	
 	return this.commands;
 	
@@ -377,6 +392,22 @@ TwoThreeTree.prototype.insert = function(tree, insertValue)
 {
 	this.cmd("SetHighlight", tree.graphicID, 1);
 	this.cmd("Step");
+	// A key is stored only once. As in Sedgewick & Wayne (Algorithms, 4th ed.),
+	// inserting a key that is already present changes no structure: a symbol
+	// table would only replace the key's value, so the tree stays the same.
+	for (var k = 0; k < tree.numKeys; k++)
+	{
+		if (tree.keys[k] == insertValue)
+		{
+			this.cmd("SetTextColor", tree.graphicID, "#FF0000", k);
+			this.cmd("SetText", this.messageID, "Key " + insertValue + " is already in the tree. Each key is stored only once (a symbol table would only update its value), so the tree is not changed.");
+			this.cmd("Step");
+			this.cmd("SetTextColor", tree.graphicID, FOREGROUND_COLOR, k);
+			this.cmd("SetHighlight", tree.graphicID, 0);
+			this.duplicateFound = true;
+			return;
+		}
+	}
 	if (tree.isLeaf)
 	{
 		this.cmd("SetText", this.messageID, "Inserting " + insertValue + ".  Inserting into a leaf");
