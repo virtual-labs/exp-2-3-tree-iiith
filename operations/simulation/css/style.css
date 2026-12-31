@@ -1,0 +1,88 @@
+.button-input {
+	margin-top: 10px;
+}
+
+/* Centre the drawing area and let it shrink to fit narrow screens
+   (the canvas has a fixed width attribute). */
+#canvas {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Message rows on the practice and exercise pages had fixed heights
+   (15vh/16vh), so longer messages overlapped the tree below them. */
+#mainContent .row,
+#mainContent .row > [class*="col-"] {
+	height: auto !important;
+}
+
+/* Demo animation controls (Skip Back, Step Back, Pause, Step Forward,
+   Skip Forward and the speed slider), built by js/lib/AnimationMain.js. */
+#generalAnimationControlSection {
+	text-align: center;
+	margin: 10px 0;
+}
+#GeneralAnimationControls {
+	margin: 0 auto;
+}
+#GeneralAnimationControls td {
+	padding: 4px;
+	vertical-align: middle;
+}
+#GeneralAnimationControls input[type="Button"] {
+	min-width: 110px;
+	padding: 6px 12px;
+}
+/* css/jquery-ui-1.8.11.custom.css is empty, so the speed slider had no
+   visible track or handle. */
+.ui-slider {
+	position: relative;
+	height: 8px;
+	margin: 10px auto;
+	background: #d0d0d0;
+	border-radius: 4px;
+}
+.ui-slider .ui-slider-handle {
+	position: absolute;
+	top: -6px;
+	width: 20px;
+	height: 20px;
+	margin-left: -10px;
+	border-radius: 50%;
+	background: #3297CF;
+	cursor: pointer;
+	z-index: 2;
+}
+
+@media (max-width: 768px) {
+	/* Fixed side paddings (64px, 125px) squeezed the controls and messages. */
+	#algoControlSection,
+	#mainContent .row {
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+	#AlgorithmSpecificControls .text-box {
+		width: 40% !important;
+	}
+	/* The platform gives .comment-box a fixed 30vw width, which left the
+	   message boxes about 110px wide on phones. */
+	.comment-box {
+		width: 96% !important;
+	}
+	/* Let the animation controls wrap instead of running off the screen. */
+	#GeneralAnimationControls,
+	#GeneralAnimationControls > tbody,
+	#GeneralAnimationControls tr {
+		display: block;
+	}
+	#GeneralAnimationControls > td,
+	#GeneralAnimationControls > tbody > tr > td {
+		display: inline-block;
+		width: auto !important;
+	}
+	#GeneralAnimationControls input[type="Button"] {
+		min-width: 0;
+	}
+}

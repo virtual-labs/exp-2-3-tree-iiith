@@ -1,0 +1,150 @@
+{
+    "version": 2.0,
+    "questions": [
+        {
+            "question": "1. In a 2-3 tree, every path from the root to a leaf has the same length.",
+            "answers": {
+                "a": "True",
+                "b": "False"
+            },
+            "correctAnswer": "a",
+            "explanations": {
+                "a": "Correct. All leaves of a 2-3 tree are at the same level, so the tree is perfectly balanced. (It is a balanced search tree, but not a binary tree, because nodes can have three children.)",
+                "b": "Incorrect. Insertion and deletion are designed to keep all leaves on the same level."
+            },
+            "difficulty": "beginner"
+        },
+        {
+            "question": "2. In a 2-3 tree, the data in each node and its subtrees is kept in sorted order. A 3-node holds data elements a < b. Which statement describes the keys in its right subtree?",
+            "answers": {
+                "a": "They are greater than a but less than b",
+                "b": "They are equal to a or b",
+                "c": "They are greater than b",
+                "d": "They are less than a"
+            },
+            "correctAnswer": "c",
+            "explanations": {
+                "a": "Incorrect. Keys between a and b belong in the middle subtree.",
+                "b": "Incorrect. Each key is stored only once, so the subtrees never repeat a or b.",
+                "c": "Correct. The left subtree holds keys smaller than a, the middle subtree keys between a and b, and the right subtree keys greater than b.",
+                "d": "Incorrect. Keys smaller than a belong in the left subtree."
+            },
+            "difficulty": "intermediate"
+        },
+        {
+            "question": "3. Which of the following guarantees O(log n) search time in the worst case?",
+            "answers": {
+                "a": "Normal Binary Search tree",
+                "b": "Treap",
+                "c": "Unordered Lists",
+                "d": "2-3 Tree"
+            },
+            "correctAnswer": "d",
+            "explanations": {
+                "a": "Incorrect. A binary search tree has O(log n) search time on average, but it can become a chain with O(n) search time in the worst case.",
+                "b": "Incorrect. A treap has O(log n) expected search time, but its worst case is still O(n).",
+                "c": "Incorrect. Searching an unordered list takes O(n) time even on average.",
+                "d": "Correct. A 2-3 tree is always perfectly balanced, so its height, and therefore its search time, is O(log n) even in the worst case."
+            },
+            "difficulty": "intermediate"
+        },
+        {
+            "question": "4. What advantage do 2-3 trees have over normal binary search trees?",
+            "answers": {
+                "a": "Each node can have upto 3 children",
+                "b": "Always balanced in nature",
+                "c": "Leaves are at same level",
+                "d": "2-3 trees do not have any advantage over binary search trees"
+            },
+            "correctAnswer": "b",
+            "explanations": {
+                "a": "Incorrect. Having upto 3 children alone does not grant any advantage to 2-3 trees over normal binary search trees.",
+                "b": "Correct. 2-3 trees are always balanced in nature. Therefore, even in the worst case their height will be O(log n) compared to normal binary search trees whose height can increase to O(n) in worst cases. Moreover, this guarantees that the worst case time complexity for insertion, deletion, and searching will be O(log n) for 2-3 trees. Meanwhile for normal binary search tree worst case time complexity for insertion, deletion, and searching will be O(n).",
+                "c": "Incorrect. Normal binary search trees can also have the leaf nodes at the same level. Moreover, just having leaf nodes at the same level does not offer any advantage to 2-3 trees.",
+                "d": "Incorrect. 2-3 trees have significant advantages over binary search trees, particularly in maintaining balance."
+            },
+            "difficulty": "beginner"
+        },
+        {
+            "question": "5. Which of the following traversals would ensure that the elements are obtained in sorted order in a 2-3 tree?",
+            "answers": {
+                "a": "Inorder",
+                "b": "Postorder",
+                "c": "Preorder",
+                "d": "None of these"
+            },
+            "correctAnswer": "a",
+            "explanations": {
+                "a": "Correct. Since the nodes are sorted in a 2-3 tree at every level, only inorder traversal would ensure that the obtained elements are in a sorted fashion.",
+                "b": "Incorrect. Postorder traversal visits children before parents and doesn't produce sorted output in a 2-3 tree.",
+                "c": "Incorrect. Preorder traversal visits parents before children and doesn't produce sorted output in a 2-3 tree.",
+                "d": "Incorrect. Because the keys in a 2-3 tree are kept in order, one of the listed traversals does visit them in sorted order."
+            },
+            "difficulty": "intermediate"
+        },
+        {
+            "question": "6. Inserting a key into a 2-3 tree increases the height of the tree whenever a leaf splits.",
+            "answers": {
+                "a": "True",
+                "b": "False"
+            },
+            "correctAnswer": "b",
+            "explanations": {
+                "a": "Incorrect. A leaf split sends its middle key up to the parent. If the parent has room, nothing else changes, and the height stays the same.",
+                "b": "Correct. The height grows only when splits travel all the way up and the root itself splits, creating a new root one level higher."
+            },
+            "difficulty": "advanced"
+        },
+        {
+            "question": "7. Where is a new key placed first when it is inserted into a non-empty 2-3 tree?",
+            "answers": {
+                "a": "In the root",
+                "b": "In a new node attached below a leaf",
+                "c": "In the leaf where the search for the key ends",
+                "d": "In whichever node currently has the fewest keys"
+            },
+            "correctAnswer": "c",
+            "explanations": {
+                "a": "Incorrect. The root receives keys only when splits move them up.",
+                "b": "Incorrect. A 2-3 tree never adds nodes below its leaves; that would put leaves on different levels.",
+                "c": "Correct. Insertion searches for the key and adds it to the leaf where the search ends. Any overflow is then fixed by splitting.",
+                "d": "Incorrect. The position of a key is fixed by the sorted order of the tree, not by how full the nodes are."
+            },
+            "difficulty": "beginner"
+        },
+        {
+            "question": "8. The keys 10, 20, 30, 40, 50 are inserted in this order into an empty 2-3 tree. What is the final tree?",
+            "answers": {
+                "a": "Root [30] with children [10, 20] and [40, 50]",
+                "b": "Root [20] with children [10] and [30, 40, 50]",
+                "c": "Root [20, 40] with children [10], [30] and [50]",
+                "d": "Root [40] with children [20] and [50], where [20] has children [10] and [30]"
+            },
+            "correctAnswer": "c",
+            "explanations": {
+                "a": "Incorrect. Inserting 30 into the leaf [10, 20] splits it at once, so 30 never becomes the root.",
+                "b": "Incorrect. A node in a 2-3 tree cannot keep three keys; [30, 40, 50] would split.",
+                "c": "Correct. 30 splits [10, 20, 30], making root [20] with leaves [10] and [30]. 40 joins [30]. 50 makes [30, 40, 50], which splits and sends 40 up, giving root [20, 40] with leaves [10], [30] and [50].",
+                "d": "Incorrect. The root has room for 40 after the second split, so the tree does not grow another level."
+            },
+            "difficulty": "advanced"
+        },
+        {
+            "question": "9. Deleting a key leaves a leaf of a 2-3 tree empty. Its adjacent sibling is a 3-node. How is the tree repaired?",
+            "answers": {
+                "a": "The empty leaf is removed and the parent keeps all its keys",
+                "b": "The whole tree is rebuilt from its remaining keys",
+                "c": "The empty leaf is merged with the sibling, and the parent loses a key",
+                "d": "A key from the sibling moves up to the parent, and the parent's separating key moves down into the empty leaf"
+            },
+            "correctAnswer": "d",
+            "explanations": {
+                "a": "Incorrect. Removing the leaf would leave the parent with too few children for its keys.",
+                "b": "Incorrect. Deletion repairs the tree locally; rebuilding it is never necessary.",
+                "c": "Incorrect. Merging is used when the sibling is a 2-node and has no key to spare.",
+                "d": "Correct. Because the sibling has two keys, one can be spared. This redistribution keeps the sorted order and all leaves on the same level."
+            },
+            "difficulty": "advanced"
+        }
+    ]
+}

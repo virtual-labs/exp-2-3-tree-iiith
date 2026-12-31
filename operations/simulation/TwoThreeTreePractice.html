@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/jquery-ui-1.8.11.custom.css">
+		<link rel="stylesheet" href="../../assets/css/common-styles-responsive.css">
+		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    	integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+		<script src="https://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
+		<script type = "text/javascript" src = "js/lib/CustomEvents.js"> </script>
+		<script type = "text/javascript" src = "js/lib/UndoFunctions.js"> </script>
+		<script type = "text/javascript" src = "js/lib/AnimatedObject.js"> </script>
+		<script type = "text/javascript" src = "js/lib/AnimatedLabel.js"> </script>
+		<script type = "text/javascript" src = "js/lib/Line.js"> </script>
+		<script type = "text/javascript" src = "js/lib/ObjectManager.js"> </script>
+		<script type = "text/javascript" src = "js/lib/AnimationMain.js"> </script>
+		<script type = "text/javascript" src = "js/lib/AnimatedBTreeNode.js"> </script>
+		<script type = "text/javascript" src = "js/lib/Algorithm.js"> </script>
+		<script type = "text/javascript" src = "js/TwoThreeTreePractice.js"> </script> 
+
+<script src="../../assets/js/instruction-box.js"></script>
+
+	 </head> 
+
+	<body onload="init();" class="VisualizationMainPage">
+
+	<div class="instruction-box">
+		<button class="collapsible">Instructions</button>
+		<div class="content">
+			<ul>
+			  	<li>Click <b>Generate Root</b> to start a 2-3 tree with the first value.</li>
+			  	<li>For each <b>Next Element to be Inserted</b>, choose the operation that places it correctly. A correct choice inserts the element; an incorrect choice shows the correct operation.</li>
+			  	<li>Click <b>Insert in Place</b> if the element goes into the root while the tree has only one node, and no split is needed.</li>
+			  	<li>Click <b>Insert Left</b>, <b>Insert Middle</b> or <b>Insert Right</b> if the element goes into the left, middle or right child of the root, and that child has room for it.</li>
+			  	<li>Click <b>Insert and Split</b> if the node that receives the element is already full (two keys), so it overflows and must split.</li>
+			  	<li>Click <b>Reset</b> to start again.</li>
+		  	</ul> 
+		</div>
+	</div>		
+
+		<div id = "container">
+			<div id = "mainContent"> 
+	            <div id = "algoControlSection" style="text-align:center;padding-left:64px;padding-right:64px;">
+					<div id="AlgorithmSpecificControls" class="form-inline input-group container-fluid">
+					<button class="button-input" id="control-prac-root">Generate Root</button>
+					<button class="button-input" id="control-prac-insert-same">Insert in Place</button>
+					<button class="button-input" id="control-prac-insert-l">Insert Left</button>
+					<button class="button-input" id="control-prac-insert-m">Insert Middle</button>
+					<button class="button-input" id="control-prac-insert-r">Insert Right</button>
+					<button class="button-input" id="control-prac-insert-split">Insert and Split</button>
+					<button class="button-input" id="control-prac-reset">Reset</button>
+				</div>
+			</div>	
+	                <div class="row" style="text-align:center;margin:auto;padding-left:125px;padding-right:125px;padding-top:2%;height:15vh;">
+					<div class="col-md-7 col-xs-12" style="height:15vh;">
+						<div class="comment-box">
+							<b>Next Element to be Inserted</b>
+							<p id="nextelement"> </p>
+						</div>
+					</div>
+					<div class="col-md-5 col-xs-12"  style="height:16vh;">
+						<div class="comment-box">
+							<b>Observations</b>
+							<p id="nextcomment"> </p>
+						</div>
+					</div>
+				</div>						
+				<canvas id="canvas" width="1200" height="300"></canvas>
+
+				<div id = "generalAnimationControlSection" style="display:none;">
+					<table id="GeneralAnimationControls">  </table>		
+				</div>
+			</div> 
+		</div>
+		<script>
+			var collapsibleEl = document.getElementsByClassName("collapsible")[0];
+			collapsibleEl.addEventListener("click", function() {
+					this.classList.toggle("active");
+					var content = this.nextElementSibling;
+					if (content.style.maxHeight){
+							content.style.maxHeight = null;
+					} else {
+							content.style.maxHeight = content.scrollHeight + "px";
+					}
+			});
+    </script>
+	<script src="../../assets/js/iframeResize.js"></script>
+        
+        </body>
+</html>
