@@ -3,8 +3,8 @@
 
 ### Intuition
 
-   - Deletion in a 2-3 is again different from that of a Binary Search tree. Recall that, in a 2-3 tree there are two types of nodes viz., 2-Node and 3-Node. When we delete a data element from the node of a 2-3 tree, it might lead to the property of the tree being violated.
-  -  In order to maintain the property of a 2-3 tree even after deletion of a data element, we perform various operations such as merge, split and redistribution of elements in the tree.
+   - Deletion in a 2-3 tree is again different from that of a Binary Search tree. Recall that, in a 2-3 tree there are two types of nodes viz., 2-Node and 3-Node. When we delete a data element from a node of a 2-3 tree, the properties of the tree might be violated.
+  -  In order to maintain the properties of a 2-3 tree even after deletion of a data element, we perform operations such as merging and redistribution of elements in the tree.
 
 ### Delete a data element from an internal node.
 <img src="images/delete1.jpg"/>
@@ -14,8 +14,8 @@
 
 ### Algorithm
 
-  -  If the data element to be deleted in the only element in the tree. Delete the node and we're done.
-  -  If the data element to be deleted is a present in the leaf. Then, delete the data element. However, this deletion will result in violation of the 2-3 tree property. To correct this, we perform redistribution and merging of elements in the node such that the property is preserved.
-  -  If the data element to be deleted is present in an internal node. Then, replace this data element with the inorder successor of the element. Now, delete the element according to step 2.
+  1. If the data element to be deleted is the only element in the tree, delete the node and we're done.
+  2. If the data element to be deleted is present in a leaf, delete the data element. If the leaf still has a data element, we're done. If the leaf becomes empty, the 2-3 tree property is violated. To correct this, we perform redistribution (if an adjacent sibling has two data elements, one of them moves up to the parent and a parent element moves down into the empty leaf) or merging (otherwise, the empty leaf is combined with a sibling and an element from the parent), so that the property is preserved. Merging can leave the parent empty, and the repair then continues one level up.
+  3. If the data element to be deleted is present in an internal node, replace this data element with its inorder predecessor (the largest element in its left subtree) or its inorder successor (the smallest element in its right subtree). Either one is always in a leaf. Now, delete that element from its leaf according to step 2. The demo in this experiment uses the inorder predecessor.
 
 
